@@ -43,7 +43,6 @@
                   <object class="GtkImage" id="InfoPage1_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">1. QCS6490 Dev Kit.png</property>
                   </object>
                 </child>
                 <child type="tab">
@@ -64,7 +63,6 @@
                   <object class="GtkImage" id="InfoPage2_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">2. Kit Includes.png</property>
                   </object>
                   <packing>
                     <property name="position">1</property>
@@ -89,7 +87,6 @@
                   <object class="GtkImage" id="InfoPage3_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">3. Demo HW.png</property>
                   </object>
                   <packing>
                     <property name="position">2</property>
@@ -114,7 +111,6 @@
                   <object class="GtkImage" id="InfoPage4_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">4. Demo UI.png</property>
                   </object>
                   <packing>
                     <property name="position">3</property>
@@ -139,7 +135,6 @@
                   <object class="GtkImage" id="InfoPage5_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">5. Demo SW.png</property>
                   </object>
                   <packing>
                     <property name="position">4</property>
@@ -164,7 +159,6 @@
                   <object class="GtkImage" id="InfoPage6_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">6. Demo AI.png</property>
                   </object>
                   <packing>
                     <property name="position">5</property>
@@ -189,7 +183,6 @@
                   <object class="GtkImage" id="InfoPage7_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">7. IQ9 Kit.png</property>
                   </object>
                   <packing>
                     <property name="position">6</property>
@@ -214,7 +207,6 @@
                   <object class="GtkImage" id="InfoPage8_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">8. IQ9 SBC.png</property>
                   </object>
                   <packing>
                     <property name="position">7</property>
@@ -239,7 +231,6 @@
                   <object class="GtkImage" id="InfoPage9_Slide">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="pixbuf">9. IQ9 AI Box.png</property>
                   </object>
                   <packing>
                     <property name="position">8</property>
@@ -433,7 +424,7 @@
                 <property name="can_focus">False</property>
                 <property name="valign">center</property>
                 <property name="margin_left">15</property>
-                <property name="pixbuf">VisionAI-Kit_6490_100.png</property>
+                <property name="pixbuf">header_sm2s_qcs6490.png</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -574,7 +565,8 @@
                   <object class="GtkButton">
                     <property name="label">Info</property>
                     <property name="width_request">50</property>
-                    <property name="visible">True</property>
+                    <property name="visible">False</property>
+                    <property name="no_show_all">True</property>
                     <property name="can_focus">True</property>
                     <property name="receives_default">True</property>
                     <property name="margin_top">3</property>

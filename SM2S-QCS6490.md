@@ -8,8 +8,9 @@ with kernel 6.6. It is an example that is still in development.
 
 - The program starts on the Ubuntu image with `run.sh` and finds a USB camera by itself.
 - The five model pipelines (pose, classification, object detection, depth, segmentation) run on the NPU.
-- Not adapted yet: the header picture and the information pages still describe the VisionAI-Kit, the
-  load graphs need Qualcomm's profiler, the exit is slow.
+- Changed against the original: header picture for the SM2S-QCS6490, the information pages about the
+  VisionAI-Kit are removed, model folders are variables, a fallback for the Python binding on Debian 13.
+- Not adapted yet: the load graphs need Qualcomm's profiler and stay empty, the exit is slow.
 
 ## What it needs on the board
 
