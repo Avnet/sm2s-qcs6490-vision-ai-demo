@@ -6,23 +6,26 @@ with kernel 6.6. It is an example that is still in development.
 
 ## State
 
-- The program starts on the Ubuntu image with `run-sm2s.sh` and finds a USB camera by itself.
+- The program starts on the Ubuntu image with `run.sh` and finds a USB camera by itself.
 - The five model pipelines (pose, classification, object detection, depth, segmentation) run on the NPU.
 - Not adapted yet: the header picture and the information pages still describe the VisionAI-Kit, the
-  load graphs need Qualcomm's profiler, the exit is slow, there is no install script.
+  load graphs need Qualcomm's profiler, the exit is slow.
 
 ## What it needs on the board
 
-- The second GStreamer with Qualcomm's plugins in `/opt/qcom/gst` and the starter `qcom-gst`.
-- The Qualcomm AI Runtime libraries in `/opt/qcom/qnn/lib`.
-- Packages `python3-numpy python3-gi-cairo gir1.2-gtk-3.0`.
-- Models in `/etc/models` and labels in `/etc/labels`, fetched as `install.sh` of the original does.
+The example image with kernel 6.6, revision l or later. It carries the second GStreamer with Qualcomm's
+plugins (starter `qcom-gst`) and the Python packages.
 
-## Start
+## Install and start
 
 ```
-./run-sm2s.sh
+./install.sh
+./run.sh
 ```
+
+`install.sh` needs internet and no administrator rights. It fetches the labels and the five models
+into `data/`, and the Qualcomm AI Runtime libraries for the NPU from Qualcomm's download server into
+`~/.local/share/qcom-qnn/lib`. Those libraries are under Qualcomm's licence.
 
 Do not use `launch_visionai_with_env.sh` or `exit.sh` of the original on these images: the first one
 redirects the system logs, the second one shuts the board down.

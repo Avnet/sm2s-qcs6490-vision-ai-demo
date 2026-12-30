@@ -1,5 +1,11 @@
 """Common utilities and constants for VAI demo"""
 
+import os
+
+# Folders of the model and label files. install.sh of this repository fills them.
+MODELS = os.environ.get("VAI_MODELS", "/etc/models")
+LABELS = os.environ.get("VAI_LABELS", "/etc/labels")
+
 import subprocess
 
 GRAPH_SAMPLE_WINDOW_SIZE_s = 31
@@ -58,40 +64,40 @@ CAMERA = f'<DATA_SRC> {_CAM_SINK}'
 POSE_DETECTION = (
     f'<DATA_SRC> ! tee name=split '
     f'split. {_CAM_SINK} '
-    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model=/etc/models/hrnet_pose_quantized.tflite '
-    f'! {_Q}! qtimlpostprocess results=2 module=hrnet labels=/etc/labels/hrnet_pose.json settings=/etc/labels/hrnet_settings.json '
+    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/hrnet_pose_quantized.tflite '
+    f'! {_Q}! qtimlpostprocess results=2 module=hrnet labels={LABELS}/hrnet_pose.json settings={LABELS}/hrnet_settings.json '
     f'! videoconvert ! video/x-raw,format=BGRA,width=640,height=360 {_ML_SINK}'
 )
 
 CLASSIFICATION = (
     f'<DATA_SRC> ! tee name=split '
     f'split. {_CAM_SINK} '
-    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model=/etc/models/inception_v3_quantized.tflite '
-    f'! {_Q}! qtimlpostprocess settings="{{\\"confidence\\": 40.0}}" results=2 module=mobilenet-softmax labels=/etc/labels/classification.json '
+    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/inception_v3_quantized.tflite '
+    f'! {_Q}! qtimlpostprocess settings="{{\\"confidence\\": 40.0}}" results=2 module=mobilenet-softmax labels={LABELS}/classification.json '
     f'! videoconvert ! video/x-raw,format=BGRA,width=640,height=480 {_ML_SINK}'
 )
 
 OBJECT_DETECTION = (
     f'<DATA_SRC> ! tee name=split '
     f'split. {_CAM_SINK} '
-    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model=/etc/models/yolox_quantized.tflite '
-    f'! {_Q}! qtimlpostprocess settings="{{\\"confidence\\": 75.0}}" results=10 module=yolov8 labels=/etc/labels/yolox.json '
+    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/yolox_quantized.tflite '
+    f'! {_Q}! qtimlpostprocess settings="{{\\"confidence\\": 75.0}}" results=10 module=yolov8 labels={LABELS}/yolox.json '
     f'! videoconvert ! video/x-raw,format=BGRA,width=640,height=360 {_ML_SINK}'
 )
 
 DEPTH_SEGMENTATION = (
     f'<DATA_SRC> ! tee name=split '
     f'split. {_CAM_SINK} '
-    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model=/etc/models/midas_quantized.tflite '
-    f'! {_Q}! qtimlpostprocess module=midas-v2 labels=/etc/labels/monodepth.json '
+    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/midas_quantized.tflite '
+    f'! {_Q}! qtimlpostprocess module=midas-v2 labels={LABELS}/monodepth.json '
     f'! videoconvert ! video/x-raw,format=BGRA,width=640,height=480 {_ML_SINK}'
 )
 
 SEGMENTATION = (
     f'<DATA_SRC> ! tee name=split '
     f'split. {_CAM_SINK} '
-    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model=/etc/models/deeplabv3_plus_mobilenet_quantized.tflite '
-    f'! {_Q}! qtimlpostprocess module=deeplab-argmax labels=/etc/labels/deeplabv3_resnet50.json '
+    f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/deeplabv3_plus_mobilenet_quantized.tflite '
+    f'! {_Q}! qtimlpostprocess module=deeplab-argmax labels={LABELS}/deeplabv3_resnet50.json '
     f'! videoconvert ! video/x-raw,format=BGRA,width=256,height=144 {_ML_SINK}'
 )
 
