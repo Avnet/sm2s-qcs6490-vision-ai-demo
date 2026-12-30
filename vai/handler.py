@@ -436,11 +436,12 @@ class Handler:
         self.sample_data[CPU_UTIL_KEY] = cpu_util
         self.sample_data[GPU_UTIL_KEY] = gpu_util
         self.sample_data[MEM_UTIL_KEY] = mem_util
-        self.sample_data[DSP_UTIL_KEY] = dsp_util
+        # None: this image has no figure for the NPU. The chart keeps a flat line for it.
+        self.sample_data[DSP_UTIL_KEY] = dsp_util if dsp_util is not None else 0
         GLib.idle_add(self.CPU_load.set_text, "{:6.2f}".format(cpu_util))
         GLib.idle_add(self.GPU_load.set_text, "{:6.2f}".format(gpu_util))
         GLib.idle_add(self.MEM_load.set_text, "{:6.2f}".format(mem_util))
-        GLib.idle_add(self.DSP_load.set_text, "{:6.2f}".format(dsp_util))
+        GLib.idle_add(self.DSP_load.set_text, "{:6.2f}".format(dsp_util) if dsp_util is not None else "   n/a")
         return GLib.SOURCE_REMOVE
 
     def update_sample_data(self):

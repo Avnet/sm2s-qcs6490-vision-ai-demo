@@ -7,6 +7,7 @@ def get_cpu_gpu_mem_temps():
     gpu_temp = 35
     mem_temp = 35
     max_temp = 35
+    gpu_seen = None
     for zone_path in glob.glob("/sys/class/thermal/thermal_zone*"):
         zone_id = os.path.basename(zone_path)
         try:
@@ -33,8 +34,9 @@ def get_cpu_gpu_mem_temps():
                 max_temp = max(max_temp, temp_celsius)
             elif zone_type == 'ddr-thermal':
                 mem_temp = temp_celsius
-            elif zone_type == 'video-thermal':
-                gpu_temp = temp_celsius
+            elif re.match(r'gpuss\d+-thermal', zone_type):
+                # The graphics processor's own sensors. 'video-thermal' is the video codec's.
+                gpu_seen = max(gpu_seen or 0, temp_celsius)
 
         except FileNotFoundError:
             print(f"Warning: Could not find 'type' or 'temp' file for {zone_id}")
@@ -43,4 +45,6 @@ def get_cpu_gpu_mem_temps():
         except Exception as e:
             #print(f"An error occurred with {zone_id}: {e}")
             pass
+    if gpu_seen is not None:
+        gpu_temp = gpu_seen
     return max_temp, gpu_temp, mem_temp

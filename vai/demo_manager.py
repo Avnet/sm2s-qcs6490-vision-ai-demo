@@ -4,7 +4,10 @@ import time
 from vai.graphing import (draw_axes_and_labels,
                         draw_graph_background_and_border, draw_graph_data)
 from vai.handler import Handler
+import shutil
+
 from vai.qprofile import QProfProcess
+from vai.sysload import SysLoadProcess
 import vai.monitor_detect as monitor 
 from vai.common import (CPU_THERMAL_KEY, CPU_UTIL_KEY,
                         GPU_THERMAL_KEY, GPU_UTIL_KEY, GRAPH_SAMPLE_SIZE,
@@ -387,7 +390,8 @@ class DemoManager:
         self.eventHandler.GraphDrawAreaBottom.connect("draw", self.on_thermal_graph_draw)
         GLib.timeout_add(GRAPH_DRAW_PERIOD_ms, self.redraw_graphs)
 
-        self.eventHandler.QProf = QProfProcess()
+        # Qualcomm's profiler when the image has it, the kernel's own figures when not.
+        self.eventHandler.QProf = QProfProcess() if shutil.which("qprof") else SysLoadProcess()
         self.eventHandler.QProf.daemon = True # Ensure thread doesn't block app exit
 
         # TODO: Can just put these in CSS
