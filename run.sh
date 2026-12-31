@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts the Vision AI demo on the SM2S-QCS6490 Ubuntu or Debian example image with kernel 6.6.
+# Starts the Vision AI demo on the SM2S-QCS6490 Ubuntu or Debian example image (kernel 6.6 or 6.18).
 # Run it as the desktop user. Run install.sh once before the first start.
 cd "$(dirname "$0")" || exit 1
 D=$(pwd)/data

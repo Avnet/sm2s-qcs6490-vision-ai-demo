@@ -20,6 +20,7 @@ from .common import (
     CPU_THERMAL_KEY,
     CPU_UTIL_KEY,
     USB_CAM_CAPS,
+    USB_CAM_SRC,
     MIPI_CAM_CAPS,
     CAM_SOCKET_0,
     CAM_SOCKET_1,
@@ -217,7 +218,7 @@ class Handler:
         if cam_type == 'usb':
             # io-mode=4 exports DMA-BUF from the V4L2 driver so qtivtransform
             # and downstream QTI hardware elements receive GBM memory.
-            source = (f"v4l2src io-mode=4 device={cam} name=videosource"
+            source = (USB_CAM_SRC.format(cam=cam)
                       + USB_CAM_CAPS.rstrip())
         elif cam_type == 'mipi':
             # video_0::type=preview enables QMMF preview mode on the source pad.

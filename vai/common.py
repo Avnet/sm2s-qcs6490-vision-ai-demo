@@ -35,6 +35,16 @@ TRIA_GREEN_RGBH = (0x22, 0xB1, 0x4C)
 
 QUEUE_LITE = 'queue max-size-buffers=1 leaky=downstream flush-on-eos=1 '
 
+# Qualcomm's graphics driver is there under kernel 6.6. Under kernel 6.18 the plugins draw with
+# Mesa, and the frames of a USB camera are converted on the processor before the first
+# Qualcomm element.
+QCOM_GPU = os.path.exists('/dev/kgsl-3d0')
+if QCOM_GPU:
+    USB_CAM_SRC = 'v4l2src io-mode=4 device={cam} name=videosource'
+else:
+    USB_CAM_SRC = ('v4l2src device={cam} name=videosource '
+                   '! video/x-raw,width=640,height=480,framerate=30/1 '
+                   '! videoconvert ! video/x-raw,format=NV12')
 USB_CAM_CAPS  = ' ! qtivtransform ! video/x-raw,format=NV12,width=640,height=480,framerate=30/1 '
 # compression=ubwc labels the DMA-BUF as UBWC-compressed so the consumer-side
 # capsfilter after qtisocketsrc can assert the same flag, telling hardware
