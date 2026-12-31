@@ -408,7 +408,15 @@ class DemoManager:
 
         self.eventHandler.MainWindow.set_decorated(False)
         self.eventHandler.MainWindow.set_keep_below(True)
-        self.eventHandler.MainWindow.maximize()
+        # The layout is made for 1920x1080. With more than one display the window goes to the
+        # largest one, the desktop would open it on the first, which can be a small panel.
+        display = Gdk.Display.get_default()
+        sizes = [display.get_monitor(i).get_geometry() for i in range(display.get_n_monitors())]
+        largest = max(range(len(sizes)), key=lambda i: sizes[i].width * sizes[i].height) if sizes else 0
+        if len(sizes) > 1 and any(g.width * g.height < sizes[largest].width * sizes[largest].height for g in sizes):
+            self.eventHandler.MainWindow.fullscreen_on_monitor(Gdk.Screen.get_default(), largest)
+        else:
+            self.eventHandler.MainWindow.maximize()
         self.eventHandler.MainWindow.show_all()
 
         self.eventHandler.QProf.start()
