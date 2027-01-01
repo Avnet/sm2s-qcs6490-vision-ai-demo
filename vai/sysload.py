@@ -2,9 +2,13 @@
 
 Stands in for vai/qprofile.py on an image without Qualcomm's profiler `qprof`:
 the processor's load comes from /proc/stat, the memory in use from
-/proc/meminfo and the graphics processor's load from the kgsl driver. The
-kernel offers no figure for the NPU, so that one stays None and the window
-shows "n/a".
+/proc/meminfo and the graphics processor's load from the kgsl driver.
+
+The NPU figure is rough: the share of the last second in which the compute
+DSP, which runs the NPU work, was awake. Only root can read the kernel's
+sleep counter, so a service of the image publishes the figure in
+/run/sm2s-npu-load. On an image without that service the figure stays None
+and the window shows "n/a".
 """
 import threading
 import time
@@ -12,6 +16,7 @@ import time
 from vai.common import HW_SAMPLING_PERIOD_ms
 
 GPU_BUSY = "/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage"
+NPU_LOAD = "/run/sm2s-npu-load"
 
 
 def _cpu_times():
@@ -38,6 +43,11 @@ def _gpu_pct():
         return float(f.read().split()[0])
 
 
+def _npu_pct():
+    with open(NPU_LOAD) as f:
+        return float(f.read().split()[0])
+
+
 class SysLoadProcess(threading.Thread):
     """Same calls as QProfProcess, so the window does not care which one it has."""
 
@@ -46,6 +56,7 @@ class SysLoadProcess(threading.Thread):
         self.CPU = 0.0
         self.GPU = 0.0
         self.MEM = 0.0
+        self.NPU = None
         threading.Thread.__init__(self)
 
     def run(self):
@@ -70,6 +81,10 @@ class SysLoadProcess(threading.Thread):
                 self.GPU = _gpu_pct()
             except (OSError, ValueError, IndexError):
                 pass
+            try:
+                self.NPU = _npu_pct()
+            except (OSError, ValueError, IndexError):
+                self.NPU = None
 
     def Close(self):
         self.enabled = False
@@ -84,4 +99,4 @@ class SysLoadProcess(threading.Thread):
         return round(self.MEM, 2)
 
     def get_dsp_usage_pct(self):
-        return None
+        return None if self.NPU is None else round(self.NPU, 2)
