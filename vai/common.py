@@ -100,7 +100,7 @@ DEPTH_SEGMENTATION = (
     f'split. {_CAM_SINK} '
     f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/midas_quantized.tflite '
     f'! {_Q}! qtimlpostprocess module=midas-v2 labels={LABELS}/monodepth.json '
-    f'! videoconvert ! video/x-raw,format=BGRA,width=640,height=480 {_ML_SINK}'
+    f'! videoconvert ! video/x-raw,format=BGRA {_ML_SINK}'    # no size asked, as for the segmentation mask below
 )
 
 SEGMENTATION = (
@@ -108,7 +108,9 @@ SEGMENTATION = (
     f'split. {_CAM_SINK} '
     f'split. ! {_Q}! qtimlvconverter ! {_Q}! {QTIM_TFLITE} model={MODELS}/deeplabv3_plus_mobilenet_quantized.tflite '
     f'! {_Q}! qtimlpostprocess module=deeplab-argmax labels={LABELS}/deeplabv3_resnet50.json '
-    f'! videoconvert ! video/x-raw,format=BGRA,width=256,height=144 {_ML_SINK}'
+    # No size asked here: newer versions of qtimlpostprocess refuse a fixed size for a mask and give
+    # the size of the model's result. The window scales the mask to the camera picture anyway.
+    f'! videoconvert ! video/x-raw,format=BGRA {_ML_SINK}'
 )
 
 APP_NAME = f"QCS6490 Vision AI"
